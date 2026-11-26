@@ -35,7 +35,7 @@ export function render() {
     }),
     statCard({
       label: 'Human Development Index', value: soc.hdi.toFixed(3), unit: '', year: 2023,
-      source: soc.source, means: 'High human development, just past the 0.700 threshold.',
+      source: 'UNDP', means: 'High human development, just past the 0.700 threshold.',
     }),
     statCard({
       label: 'Life expectancy', value: soc.life.toFixed(1), unit: 'years', year: 2023,
@@ -48,6 +48,8 @@ export function render() {
     labels: popTrend.map((d) => d.year),
     fmt: (v) => v.toFixed(0),
     title: 'Population of Indonesia, 2020 to 2024, in millions',
+    yMin: 260,
+    yMax: 290,
     height: 220,
   });
 
@@ -57,6 +59,8 @@ export function render() {
     fmt: (v) => v.toFixed(0),
     title: 'Real GDP growth, per cent per year, 2019 to 2024',
     highlight: 1, // 2020 contraction
+    yMin: -3,
+    yMax: 6,
     height: 220,
   });
 

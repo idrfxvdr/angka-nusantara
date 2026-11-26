@@ -132,11 +132,12 @@ for (const vp of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
       h1: document.querySelector('h1')?.textContent?.trim() || '',
       overflow: document.documentElement.scrollWidth - window.innerWidth,
       links: document.querySelectorAll('a[href^="#/"]').length,
+      neg: [...document.querySelectorAll('svg rect')].filter((r) => parseFloat(r.getAttribute('height')) < 0).length,
     }));
     if (!info.h1) local.push('no h1');
     if (info.overflow > 1) local.push(`overflow ${info.overflow}px`);
     if (info.links < 1) local.push('no hash links');
-    for (const e of local) errors.push(`smoke ${vp.width}px ${r}: ${e}`);
+    if (info.neg > 0) local.push(`${info.neg} negative-height rect(s)`);
 
     if (r === '#/population' && vp.width === 1280) {
       await page.fill('#prov-search', 'papua');
@@ -144,6 +145,12 @@ for (const vp of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
       if (rows < 1) errors.push('population search returned no rows');
       await page.click('th[data-key="name"]');
     }
+    if (r === '#/sources' && vp.width === 1280) {
+      const btns = await page.$$('[data-download]');
+      if (btns.length < 10) errors.push(`sources: only ${btns.length} download buttons`);
+      for (const b of btns) await b.click();
+    }
+    for (const e of local) errors.push(`smoke ${vp.width}px ${r}: ${e}`);
   }
   await ctx.close();
 }

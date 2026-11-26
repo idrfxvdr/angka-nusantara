@@ -20,6 +20,8 @@ export function render() {
     labels: trend.map((d) => d.year),
     fmt: (v) => v.toFixed(0),
     title: 'Population of Indonesia in millions, 2020 to 2024',
+    yMin: 260,
+    yMax: 290,
     height: 230,
   });
 

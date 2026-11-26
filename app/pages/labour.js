@@ -17,6 +17,7 @@ export function render() {
     labels: unemployment.map((d) => d.year),
     fmt: (v) => v.toFixed(1),
     title: 'Open unemployment rate, per cent, 2019 to 2024',
+    yMax: 8,
     height: 230,
   });
 
@@ -25,6 +26,7 @@ export function render() {
     labels: poverty.map((d) => d.year),
     fmt: (v) => v.toFixed(1),
     title: 'Poverty rate, per cent, 2019 to 2024',
+    yMax: 12,
     height: 230,
   });
 
@@ -33,6 +35,7 @@ export function render() {
     labels: ['Urban', 'Rural'],
     fmt: (v) => v.toFixed(1),
     title: 'Poverty rate, urban vs rural, per cent, 2024',
+    yMax: 14,
     height: 220,
   });
 
@@ -41,6 +44,8 @@ export function render() {
     labels: gini.map((d) => d.year),
     fmt: (v) => v.toFixed(2),
     title: 'Gini coefficient, 2019 to 2024',
+    yMin: 0.35,
+    yMax: 0.42,
     height: 220,
   });
 

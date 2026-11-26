@@ -18,6 +18,7 @@ export function render() {
     fmt: (v) => v.toFixed(2),
     title: 'Human Development Index, 2019 to 2023',
     yMin: 0.6,
+    yMax: 0.75,
     height: 220,
   });
 
@@ -27,6 +28,7 @@ export function render() {
     fmt: (v) => v.toFixed(0),
     title: 'Life expectancy at birth, years, 2019 to 2023',
     yMin: 65,
+    yMax: 75,
     height: 220,
   });
 

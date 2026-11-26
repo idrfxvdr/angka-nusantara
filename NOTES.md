@@ -15,7 +15,7 @@ An original national statistics site for Indonesia. Static files under `app/`, n
 - Later by `import()`: 15 files, 20,176 gzip-9 bytes. Whole app: 19 files, 76,470 bytes.
 - Screenshots (all < 256 KiB):
   - 1-overview.jpg 1280x800 — 124,836 bytes
-  - 2-population.jpg 1280x800 — 102,554 bytes
+  - 2-population.jpg 1280x800 — 103,935 bytes
   - 3-region.jpg 1280x800 — 102,639 bytes
   - 4-phone.jpg 390x844 — 61,060 bytes
 - `MAKEFUN_OUTPUT_DIR=out node main.ts` writes `out/app`, `out/screenshots`, `out/dossier.json` (602,971 bytes).
@@ -24,3 +24,6 @@ An original national statistics site for Indonesia. Static files under `app/`, n
 ## Next
 - Keep screenshots fresh after any visual change (`node tools/shots.mjs`), then rebuild `out/` and commit.
 - Possible polish: compact overview hero so charts peek above the 800 px fold; per-card sparklines.
+
+## Commits
+- `9d3be65` shell, charts, data and all seven pages (initial)

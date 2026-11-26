@@ -17,6 +17,8 @@ export function render() {
     labels: gdpTrend.map((d) => d.year),
     fmt: (v) => (v / 1000).toFixed(1) + 'T',
     title: 'Nominal GDP in trillions of rupiah, 2019 to 2024',
+    yMin: 14000,
+    yMax: 24000,
     height: 230,
   });
 
@@ -26,6 +28,8 @@ export function render() {
     fmt: (v) => v.toFixed(0),
     title: 'Real GDP growth, per cent per year, 2019 to 2024',
     highlight: 1,
+    yMin: -3,
+    yMax: 6,
     height: 230,
   });
 
@@ -34,6 +38,8 @@ export function render() {
     labels: inflation.map((d) => d.year),
     fmt: (v) => v.toFixed(1),
     title: 'Annual average inflation, per cent, 2019 to 2024',
+    yMin: 1,
+    yMax: 6,
     height: 220,
   });
 
@@ -43,6 +49,7 @@ export function render() {
     fmt: (v) => v.toFixed(0),
     title: 'Merchandise exports and imports, US$ billion, 2024',
     color: 'var(--gold)',
+    yMax: 300,
     height: 220,
   });
 
