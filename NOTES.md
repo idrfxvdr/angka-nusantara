@@ -11,13 +11,13 @@ An original national statistics site for Indonesia. Static files under `app/`, n
 - `tools/shots.mjs`: tiny static server + Playwright/Chromium; 4 JPEGs; smoke-tests every route at 1280 and 390 px; fails on negative-height rects, horizontal overflow, missing h1.
 
 ## True outputs
-- First load: 3 files, 18,084 raw / 5,696 gzip-9 bytes (index.html, style.css, main.js).
-- Later by `import()`: 15 files, 20,176 gzip-9 bytes. Whole app: 19 files, 76,470 bytes.
+- First load: 3 files, 18,084 raw / 5,695 gzip-9 bytes (index.html, style.css, main.js).
+- Later by `import()`: 15 files, 20,272 gzip-9 bytes. Whole app: 19 files, 76,725 bytes.
 - Screenshots (all < 256 KiB):
-  - 1-overview.jpg 1280x800 — 124,836 bytes
-  - 2-population.jpg 1280x800 — 103,935 bytes
-  - 3-region.jpg 1280x800 — 102,639 bytes
-  - 4-phone.jpg 390x844 — 61,060 bytes
+  - 1-overview.jpg 1280x800 — 145,034 bytes
+  - 2-population.jpg 1280x800 — 102,951 bytes
+  - 3-region.jpg 1280x800 — 98,661 bytes
+  - 4-phone.jpg 390x844 — 55,845 bytes
 - `MAKEFUN_OUTPUT_DIR=out node main.ts` writes `out/app`, `out/screenshots`, `out/dossier.json` (602,971 bytes).
 - `makefun check` (worktree): only `transcripts_present` fails (no transcripts uploaded locally); all site/gate rows pass.
 
@@ -27,3 +27,4 @@ An original national statistics site for Indonesia. Static files under `app/`, n
 
 ## Commits
 - `9d3be65` shell, charts, data and all seven pages (initial)
+- `78d8963` charts: fit axis ranges; verify all routes and CSV downloads

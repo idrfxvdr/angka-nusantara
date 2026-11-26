@@ -93,11 +93,14 @@ async function shoot(shot) {
       overflow: document.documentElement.scrollWidth - window.innerWidth,
       h1: document.querySelector('h1')?.textContent?.slice(0, 48) || '',
       svgs: document.querySelectorAll('svg.chart').length,
+      cardsBottom: Math.round(document.querySelector('.grid-4')?.getBoundingClientRect().bottom || 0),
+      chartTop: Math.round(document.querySelector('.chart-card')?.getBoundingClientRect().top || 0),
     };
   });
   if (bad.neg > 0) errors.push(`${shot.file}: ${bad.neg} rect(s) with negative height`);
   if (bad.overflow > 1) errors.push(`${shot.file}: horizontal overflow of ${bad.overflow}px`);
   if (!bad.h1) errors.push(`${shot.file}: no h1 rendered`);
+  if (shot.file.startsWith('1-')) console.log(`  fold: cards end ${bad.cardsBottom}px, first chart at ${bad.chartTop}px (viewport ${shot.height})`);
 
   const target = join(outDir, shot.file);
   let quality = 84;

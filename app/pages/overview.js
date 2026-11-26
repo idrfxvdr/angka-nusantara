@@ -67,8 +67,8 @@ export function render() {
   return `
   <section class="hero">
     <span class="eyebrow">National statistics · Indonesia</span>
-    <h1>Indonesia in numbers, with the source on every figure.</h1>
-    <p class="lede">Angka Nusantara gathers the official statistics of the Republic of Indonesia — population, economy, work, welfare and the 38 provinces — and shows where each number comes from and which year it describes.</p>
+    <h1>Indonesia in numbers</h1>
+    <p class="lede">The official statistics of the Republic of Indonesia — population, economy, work, welfare and the 38 provinces — with the publisher and year on every figure.</p>
     <div class="hero-stats">
       <div class="hero-stat"><b>${pop.total.toFixed(1)} M</b><span>people · ${pop.year}</span></div>
       <div class="hero-stat"><b>US$${econ.gdpUsd.toFixed(1)} T</b><span>GDP · 2024</span></div>
