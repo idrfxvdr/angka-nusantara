@@ -28,3 +28,5 @@ An original national statistics site for Indonesia. Static files under `app/`, n
 ## Commits
 - `9d3be65` shell, charts, data and all seven pages (initial)
 - `78d8963` charts: fit axis ranges; verify all routes and CSV downloads
+- `db5d2be` compact overview so all headline cards fit the cover; final screenshots
+- (next) rewrite `main.ts` in the agent's own words so the entrypoint holds authored lines
